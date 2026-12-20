@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Profile</title>
+    <style>
+        :root { --ink:#18251f; --muted:#68766f; --green:#1f6f50; --green-dark:#15533b; --lime:#d8eea1; --paper:#fffef9; --line:#dde5df; }
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; font-family:"Trebuchet MS","Segoe UI",sans-serif; color:var(--ink); background:radial-gradient(circle at 85% 12%,rgba(216,238,161,.72),transparent 24rem),linear-gradient(135deg,#edf3eb 0%,#dfe9e2 100%); }
+        .shell { min-height:100vh; display:grid; grid-template-columns:280px minmax(0,1fr); }
+        .sidebar { position:relative; overflow:hidden; padding:36px 32px; color:white; background:var(--green); }
+        .sidebar::after { content:""; position:absolute; width:220px; height:220px; right:-120px; bottom:80px; border:42px solid rgba(216,238,161,.16); border-radius:50%; }
+        .brand { display:flex; align-items:center; gap:12px; font-family:Georgia,serif; font-size:22px; font-weight:700; }
+        .brand-mark { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.5); border-radius:50%; background:rgba(255,255,255,.1); }
+        .progress { margin-top:92px; position:relative; z-index:1; }
+        .progress-item { display:grid; grid-template-columns:34px 1fr; gap:12px; min-height:74px; position:relative; }
+        .progress-item:last-child { min-height:34px; }
+        .step { width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.55); border-radius:50%; font-size:13px; font-weight:700; }
+        .progress-item.done .step { color:var(--green); background:white; }
+        .progress-item.active .step { color:var(--green); background:var(--lime); border-color:var(--lime); }
+        .progress-copy strong { display:block; margin-bottom:3px; }
+        .progress-copy span { font-size:13px; opacity:.72; }
+        main { display:grid; align-content:center; padding:48px clamp(24px,6vw,88px); }
+        .workspace { width:100%; max-width:1080px; margin:auto; }
+        .topbar { display:flex; justify-content:space-between; align-items:end; margin-bottom:26px; }
+        .eyebrow { color:var(--green); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.6px; }
+        h1 { margin:7px 0 0; font-family:Georgia,serif; font-size:clamp(34px,5vw,52px); line-height:1; }
+        .saved-status { color:var(--muted); font-size:13px; }
+        .saved-status::before { content:""; display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#79a85a; }
+        .form-layout { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:22px; }
+        .form-card,.summary-card { background:var(--paper); border:1px solid rgba(31,111,80,.12); box-shadow:0 18px 50px rgba(43,73,57,.08); }
+        .form-card { padding:30px; }
+        .summary-card { align-self:start; padding:24px; border-top:5px solid var(--lime); }
+        form { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        .field.full { grid-column:1/-1; }
+        label { display:block; margin-bottom:8px; font-size:13px; font-weight:800; }
+        input,select,textarea { width:100%; min-height:48px; border:1px solid var(--line); border-radius:6px; outline:none; background:white; color:var(--ink); padding:12px 13px; font:inherit; transition:border .18s,box-shadow .18s,transform .18s; }
+        textarea { min-height:78px; resize:vertical; }
+        input:focus,select:focus,textarea:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(31,111,80,.10); }
+        .actions { grid-column:1/-1; display:flex; justify-content:flex-end; gap:10px; margin-top:8px; }
+        button { min-height:46px; border:0; border-radius:6px; padding:0 18px; font:inherit; font-weight:800; cursor:pointer; transition:transform .15s,background .15s; }
+        button:hover { transform:translateY(-2px); }
+        .secondary { color:var(--green); background:#edf3ee; }
+        .primary { color:white; background:var(--green); }
+        .primary:hover { background:var(--green-dark); }
+        .summary-card h2 { margin:0 0 18px; font-family:Georgia,serif; font-size:21px; }
+        .summary-row { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid #edf0ed; font-size:13px; }
+        .summary-row span:first-child { color:var(--muted); }
+        .summary-row span:last-child { max-width:140px; text-align:right; font-weight:800; }
+        .toast { position:fixed; right:24px; bottom:24px; transform:translateY(90px); padding:14px 18px; border-radius:6px; color:white; background:var(--ink); box-shadow:0 12px 30px rgba(24,37,31,.22); opacity:0; transition:.25s ease; }
+        .toast.show { transform:translateY(0); opacity:1; }
+        @media(max-width:900px) { .shell{grid-template-columns:1fr}.sidebar{min-height:92px;padding:24px}.progress{display:none}main{padding:36px 24px}.form-layout{grid-template-columns:1fr}.summary-card{display:none} }
+        @media(max-width:560px) { main{padding:28px 16px}.topbar{align-items:start}.saved-status{display:none}.form-card{padding:20px 16px}form{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{flex-direction:column-reverse}button{width:100%} }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand"><span class="brand-mark">S</span> Scholar</div>
+            <div class="progress">
+                <div class="progress-item done"><div class="step">&#10003;</div><div class="progress-copy"><strong>Personal details</strong><span>Completed</span></div></div>
+                <div class="progress-item active"><div class="step">2</div><div class="progress-copy"><strong>Academic profile</strong><span>Current step</span></div></div>
+                <div class="progress-item"><div class="step">3</div><div class="progress-copy"><strong>Review</strong><span>Final check</span></div></div>
+            </div>
+        </aside>
+        <main>
+            <div class="workspace">
+                <div class="topbar">
+                    <div><div class="eyebrow">Admissions 2026</div><h1>Academic profile</h1></div>
+                    <div class="saved-status" id="saveStatus">Draft up to date</div>
+                </div>
+                <div class="form-layout">
+                    <section class="form-card">
+                        <form id="academicForm">
+                            <div class="field"><label for="institution">School or institution</label><input id="institution" name="institution" type="text" placeholder="Enter institution name" required></div>
+                            <div class="field"><label for="graduation">Graduation year</label><input id="graduation" name="graduation" type="number" min="1950" max="2030" placeholder="2026" required></div>
+                            <div class="field"><label for="qualification">Highest qualification</label><select id="qualification" name="qualification" required><option value="">Select qualification</option><option>High School</option><option>Diploma</option><option>Bachelor's Degree</option><option>Master's Degree</option></select></div>
+                            <div class="field"><label for="percentage">Percentage / GPA</label><input id="percentage" name="percentage" type="text" placeholder="e.g. 85% or 8.5 GPA" required></div>
+                            <div class="field"><label for="board">Board or university</label><input id="board" name="board" type="text" placeholder="Enter board or university" required></div>
+                            <div class="field"><label for="stream">Stream or major</label><input id="stream" name="stream" type="text" placeholder="e.g. Science, Commerce" required></div>
+                            <div class="field full"><label for="achievements">Achievements & extracurriculars</label><textarea id="achievements" name="achievements" placeholder="Awards, activities, certifications, or notable projects"></textarea></div>
+                            <div class="actions"><button class="secondary" type="button" id="backButton">Back</button><button class="primary" type="submit" id="continueButton">Save & continue</button></div>
+                        </form>
+                    </section>
+                    <aside class="summary-card">
+                        <h2>Academic summary</h2>
+                        <div class="summary-row"><span>Institution</span><span id="summaryInstitution">Not provided</span></div>
+                        <div class="summary-row"><span>Qualification</span><span id="summaryQualification">Not selected</span></div>
+                        <div class="summary-row"><span>Graduation</span><span id="summaryGraduation">Not provided</span></div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status">Academic profile saved</div>
+    <script>
+        const form=document.getElementById('academicForm');
+        const institution=document.getElementById('institution');
+        const qualification=document.getElementById('qualification');
+        const graduation=document.getElementById('graduation');
+        const saveStatus=document.getElementById('saveStatus');
+        const toast=document.getElementById('toast');
+        function markChanged(){saveStatus.textContent='Unsaved changes'}
+        institution.addEventListener('input',()=>{document.getElementById('summaryInstitution').textContent=institution.value.trim()||'Not provided';markChanged()});
+        qualification.addEventListener('change',()=>{document.getElementById('summaryQualification').textContent=qualification.value||'Not selected';markChanged()});
+        graduation.addEventListener('input',()=>{document.getElementById('summaryGraduation').textContent=graduation.value||'Not provided';markChanged()});
+        form.addEventListener('input',markChanged);
+        document.getElementById('backButton').addEventListener('click',()=>{window.location.href='demo.html'});
+        form.addEventListener('submit',(event)=>{event.preventDefault();if(!form.checkValidity()){form.reportValidity();return}saveStatus.textContent='Draft saved';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)});
+    </script>
+</body>
+</html>
